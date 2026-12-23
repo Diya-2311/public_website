@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Information | Service Hub{% endblock %}
+
+{% block content %}
+<section class="page-section" aria-labelledby="info-heading">
+    <div class="container narrow-container">
+        <a class="back-link" href="{% url 'customerapp:profile' %}">&larr; Back to Profile</a>
+
+        <div class="panel-card">
+            <p class="section-eyebrow">Account Settings</p>
+            <h1 id="info-heading" class="auth-title">Customer Information</h1>
+            <p class="auth-card-subtitle">Keep your contact details and default address up to date so placing orders is effortless.</p>
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-error" role="alert">
+                    <span aria-hidden="true">&#9888;</span>
+                    <div>{{ form.non_field_errors }}</div>
+                </div>
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <p class="field-error" role="alert">{{ form.name.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.contact_number.id_for_label }}">{{ form.contact_number.label }}</label>
+                        {{ form.contact_number }}
+                        {% if form.contact_number.errors %}
+                            <p class="field-error" role="alert">{{ form.contact_number.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <p class="field-error" role="alert">{{ form.email.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.address.id_for_label }}">{{ form.address.label }}</label>
+                    {{ form.address }}
+                    {% if form.address.errors %}
+                        <p class="field-error" role="alert">{{ form.address.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="form-actions-row">
+                    <button class="btn btn-primary" type="submit">Save Changes</button>
+                    <a class="btn btn-outline" href="{% url 'customerapp:profile' %}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Sign In | Service Hub{% endblock %}
+
+{% block content %}
+<section class="page-section auth-section" aria-labelledby="admin-login-heading">
+    <div class="container auth-single-wrap">
+        <div class="auth-card">
+            <p class="section-eyebrow">Administrator Access</p>
+            <h1 id="admin-login-heading" class="auth-title">Sign in to Dashboard</h1>
+            <p class="auth-card-subtitle">Use your Django superuser or staff account to manage customers, orders, pricing, payments, and enquiries.</p>
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-error" role="alert">
+                    <span aria-hidden="true">&#9888;</span>
+                    <div>{{ form.non_field_errors.0 }}</div>
+                </div>
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <div class="form-field">
+                    <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <p class="field-error" role="alert">{{ form.username.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                    <div class="password-input-wrap">
+                        {{ form.password }}
+                        <button
+                            class="password-toggle"
+                            type="button"
+                            data-toggle-password="{{ form.password.id_for_label }}"
+                            aria-pressed="false"
+                            aria-label="Show password"
+                        >Show</button>
+                    </div>
+                    {% if form.password.errors %}
+                        <p class="field-error" role="alert">{{ form.password.errors.0 }}</p>
+                    {% endif %}
+                </div>
+
+                <button class="btn btn-primary btn-block" type="submit">Sign In to Admin Panel</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

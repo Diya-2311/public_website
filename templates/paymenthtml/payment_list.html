@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}My Payments | Service Hub{% endblock %}
+
+{% block content %}
+<section class="page-section" aria-labelledby="payments-heading">
+    <div class="container">
+        <div class="page-header-row">
+            <div>
+                <p class="section-eyebrow">Billing &amp; Transactions</p>
+                <h1 id="payments-heading">My Payments</h1>
+                <p class="page-subtitle">Track payment amounts, statuses, and transaction details for your orders.</p>
+            </div>
+            <div class="page-header-actions">
+                <a class="btn btn-outline" href="{% url 'orderapp:order_list' %}">My Orders</a>
+                <a class="btn btn-primary" href="{% url 'orderapp:place_order' %}">Place New Order</a>
+            </div>
+        </div>
+
+        <div class="stat-cards-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Paid</span>
+                <strong class="stat-value">&#8377;{{ paid_total|floatformat:2 }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Pending Amount</span>
+                <strong class="stat-value stat-value--accent">&#8377;{{ pending_total|floatformat:2 }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total Transactions</span>
+                <strong class="stat-value">{{ payments|length }}</strong>
+            </div>
+        </div>
+
+        {% if payments %}
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="payments-table-caption">
+                <table class="orders-table payments-table">
+                    <caption id="payments-table-caption" class="sr-only">Your payment transactions</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Transaction ID</th>
+                            <th scope="col">Order #</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Method</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for payment in payments %}
+                            <tr>
+                                <th scope="row">
+                                    <a class="order-code-link" href="{% url 'paymentapp:payment_detail' payment.transaction_id %}">
+                                        {{ payment.transaction_id }}
+                                    </a>
+                                </th>
+                                <td>
+                                    <a class="text-link" href="{% url 'orderapp:order_detail' payment.order.order_number %}">
+                                        {{ payment.order.order_number }}
+                                    </a>
+                                </td>
+                                <td class="order-amount">&#8377;{{ payment.amount }}</td>
+                                <td>{{ payment.method }}</td>
+                                <td>
+                                    <span class="status-badge status-badge--{{ payment.status_slug }}">{{ payment.status }}</span>
+                                </td>
+                                <td>
+                                    <a class="text-link" href="{% url 'paymentapp:payment_detail' payment.transaction_id %}">View &rarr;</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="panel-card empty-state">
+                <h2>No payment records yet</h2>
+                <p>Payment records are created automatically when you place a service order. Online gateway integration will be connected in a future step.</p>
+                <a class="btn btn-primary" href="{% url 'orderapp:place_order' %}">Place an Order</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

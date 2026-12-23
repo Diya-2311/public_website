@@ -1,0 +1,53 @@
+{% extends 'adminpanelhtml/base_admin.html' %}
+
+{% block title %}Customers | Service Hub Admin{% endblock %}
+{% block header_title %}Customers{% endblock %}
+
+{% block content %}
+<div class="page-header-row">
+    <div>
+        <h1 class="admin-page-h1">Registered Customers</h1>
+        <p class="page-subtitle">View customer details, contact information, and order histories.</p>
+    </div>
+    <form class="admin-search-form" method="get" role="search">
+        <label class="sr-only" for="customer-search">Search customers</label>
+        <input id="customer-search" type="search" name="q" value="{{ query }}" placeholder="Search name, email, or phone…">
+        <button class="btn btn-primary btn-sm" type="submit">Search</button>
+    </form>
+</div>
+
+{% if customers %}
+    <div class="table-wrapper" tabindex="0" role="region" aria-label="Registered customers table">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Contact Number</th>
+                    <th scope="col">Orders</th>
+                    <th scope="col">Joined</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                    <tr>
+                        <th scope="row">{{ customer.name }}</th>
+                        <td>{{ customer.email }}</td>
+                        <td>{{ customer.contact_number }}</td>
+                        <td>{{ customer.orders.count }}</td>
+                        <td>{{ customer.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            <a class="text-link" href="{% url 'adminpanel:customer_detail' customer.pk %}">View &rarr;</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="panel-card empty-state">
+        <p>No customers match your search.</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Order {{ order.order_number }} | Service Hub{% endblock %}
+
+{% block content %}
+<section class="page-section" aria-labelledby="order-detail-heading">
+    <div class="container">
+        <a class="back-link" href="{% url 'orderapp:order_list' %}">&larr; Back to My Orders</a>
+
+        <div class="page-header-row">
+            <div>
+                <p class="section-eyebrow">Order Details</p>
+                <h1 id="order-detail-heading">{{ order.order_number }}</h1>
+                <p class="page-subtitle">Placed on {{ order.created_at|date:"M d, Y \a\t g:i A" }}</p>
+            </div>
+            <div class="page-header-actions">
+                <span class="status-badge status-badge--lg status-badge--{{ order.status_slug }}">{{ order.status }}</span>
+            </div>
+        </div>
+
+        <!-- Order Status Stepper -->
+        <div class="panel-card stepper-card" aria-label="Order progress">
+            <h2>Order Status Tracker</h2>
+            {% if order.status == 'Cancelled' %}
+                <div class="alert alert-error" role="status">
+                    <span aria-hidden="true">&#10005;</span>
+                    <div>This order was cancelled. Need the service again? <a class="text-link" href="{% url 'orderapp:place_order' %}?service={{ order.service_name|urlencode }}">Rebook now</a>.</div>
+                </div>
+            {% else %}
+                <ol class="status-stepper">
+                    {% for step in order.progress_steps %}
+                        <li class="stepper-step is-{{ step.state }}" {% if step.state == 'active' %}aria-current="step"{% endif %}>
+                            <span class="stepper-dot" aria-hidden="true">
+                                {% if step.state == 'done' %}&#10003;{% else %}{{ step.number }}{% endif %}
+                            </span>
+                            <span class="stepper-label">{{ step.label }}</span>
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel-card">
+                <h2>Service Information</h2>
+                <dl class="info-list">
+                    <div>
+                        <dt>Service</dt>
+                        <dd>{{ order.service_name }}</dd>
+                    </div>
+                    <div>
+                        <dt>Scheduled Date</dt>
+                        <dd>{{ order.preferred_date|date:"l, M d, Y" }}</dd>
+                    </div>
+                    <div>
+                        <dt>Time Slot</dt>
+                        <dd>{{ order.preferred_slot }}</dd>
+                    </div>
+                    <div>
+                        <dt>Estimated Price</dt>
+                        <dd class="order-amount">&#8377;{{ order.estimated_price }}</dd>
+                    </div>
+                    <div>
+                        <dt>Task Description</dt>
+                        <dd>{{ order.description }}</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="panel-card">
+                <h2>Contact &amp; Location</h2>
+                <dl class="info-list">
+                    <div>
+                        <dt>Customer Name</dt>
+                        <dd>{{ customer.name }}</dd>
+                    </div>
+                    <div>
+                        <dt>Email</dt>
+                        <dd>{{ customer.email }}</dd>
+                    </div>
+                    <div>
+                        <dt>Contact Number</dt>
+                        <dd>{{ order.contact_number }}</dd>
+                    </div>
+                    <div>
+                        <dt>Service Address</dt>
+                        <dd>{{ order.service_address }}</dd>
+                    </div>
+                </dl>
+
+                <div class="panel-actions">
+                    <a class="btn btn-outline btn-sm" href="{% url 'orderapp:track_order' %}?order_number={{ order.order_number }}">Share / Track Status</a>
+                    {% with order.payments.first as linked_payment %}
+                        {% if linked_payment %}
+                            <a class="btn btn-outline btn-sm" href="{% url 'paymentapp:payment_detail' linked_payment.transaction_id %}">View Payment</a>
+                        {% endif %}
+                    {% endwith %}
+                    {% if order.can_cancel %}
+                        <form method="post" action="{% url 'orderapp:cancel_order' order.order_number %}">
+                            {% csrf_token %}
+                            <button class="btn btn-danger-outline btn-sm" type="submit">Cancel Order</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

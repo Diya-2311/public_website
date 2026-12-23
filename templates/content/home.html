@@ -1,0 +1,489 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Service Hub{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container hero-content">
+        <p class="hero-eyebrow">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            <span>Trusted Local &amp; On-Demand Specialists</span>
+        </p>
+
+        <h1 id="hero-heading">Reliable Services,<br>Made Effortless.</h1>
+
+        <p class="hero-subtitle">
+            From home maintenance and deep cleaning to device setup and urgent repairs, Service Hub connects you with verified professionals ready to help—on your schedule.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn btn-accent" href="#services">
+                <span>Explore Services</span>
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10h12M11 5l5 5-5 5"/>
+                </svg>
+            </a>
+            <a class="btn btn-ghost-light" href="#how-it-works">How It Works</a>
+        </div>
+
+        <dl class="hero-stats" aria-label="Service Hub highlights">
+            <div class="hero-stat">
+                <dt>Completed Requests</dt>
+                <dd>2,400+</dd>
+            </div>
+            <div class="hero-stat">
+                <dt>Customer Rating</dt>
+                <dd>4.9 / 5</dd>
+            </div>
+            <div class="hero-stat">
+                <dt>Verified Specialists</dt>
+                <dd>45+</dd>
+            </div>
+            <div class="hero-stat">
+                <dt>Support Availability</dt>
+                <dd>24 / 7</dd>
+            </div>
+        </dl>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section" id="services" aria-labelledby="services-heading">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-eyebrow">What We Offer</p>
+            <h2 id="services-heading">Everyday Services, Handled Right</h2>
+            <p class="section-lead">
+                Choose a category below to find the right specialist with upfront pricing and flexible booking windows.
+            </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter services by category">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Services</button>
+            <button class="filter-btn" type="button" data-filter="home" aria-pressed="false">Home</button>
+            <button class="filter-btn" type="button" data-filter="tech" aria-pressed="false">Tech</button>
+            <button class="filter-btn" type="button" data-filter="support" aria-pressed="false">Support</button>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+            <article class="service-card reveal" data-category="home">
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <span class="service-tag">Home</span>
+                <h3>Home Maintenance</h3>
+                <p>Plumbing, electrical checks, fixture mounting, and seasonal repairs completed safely by licensed technicians.</p>
+                <div class="service-meta">
+                    <span class="service-price">Same-day slots</span>
+                    <a class="service-link" href="{% url 'orderapp:place_order' %}?service=Home+Maintenance">
+                        Book now <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="service-card reveal" data-category="tech">
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <path d="M8 21h8M12 17v4"/>
+                    </svg>
+                </div>
+                <span class="service-tag">Tech</span>
+                <h3>Tech &amp; Device Support</h3>
+                <p>Wi-Fi optimization, laptop tune-ups, smart-home setup, and troubleshooting—available remotely or in person.</p>
+                <div class="service-meta">
+                    <span class="service-price">Remote &amp; onsite</span>
+                    <a class="service-link" href="{% url 'orderapp:place_order' %}?service=Tech+%26+Device+Support">
+                        Book now <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="service-card reveal" data-category="home">
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1L12 3z"/>
+                    </svg>
+                </div>
+                <span class="service-tag">Home</span>
+                <h3>Cleaning &amp; Deep Care</h3>
+                <p>Spotless kitchens, bathrooms, move-in turnovers, and eco-friendly recurring home cleaning plans.</p>
+                <div class="service-meta">
+                    <span class="service-price">Eco supplies included</span>
+                    <a class="service-link" href="{% url 'orderapp:place_order' %}?service=Cleaning+%26+Deep+Care">
+                        Book now <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="service-card reveal" data-category="support">
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 17H3a1 1 0 01-1-1V5a1 1 0 011-1h11v13"/>
+                        <path d="M14 8h4l4 4v5h-3"/>
+                        <circle cx="7" cy="17" r="2"/>
+                        <circle cx="17" cy="17" r="2"/>
+                    </svg>
+                </div>
+                <span class="service-tag">Support</span>
+                <h3>Delivery &amp; Errands</h3>
+                <p>Reliable pickups, document drops, grocery runs, and bulky parcel transport with live status updates.</p>
+                <div class="service-meta">
+                    <span class="service-price">Live tracking</span>
+                    <a class="service-link" href="{% url 'orderapp:place_order' %}?service=Delivery+%26+Errands">
+                        Book now <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="service-card reveal" data-category="tech">
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18h6M10 22h4"/>
+                        <path d="M12 2a7 7 0 00-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0012 2z"/>
+                    </svg>
+                </div>
+                <span class="service-tag">Tech</span>
+                <h3>Consultation &amp; Setup</h3>
+                <p>One-on-one planning for home offices, small-business tools, backup strategies, and digital workflows.</p>
+                <div class="service-meta">
+                    <span class="service-price">1-on-1 guidance</span>
+                    <a class="service-link" href="{% url 'orderapp:place_order' %}?service=Consultation+%26+Setup">
+                        Book now <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="service-card reveal" data-category="support">
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M12 8v4M12 16h.01"/>
+                    </svg>
+                </div>
+                <span class="service-tag">Support</span>
+                <h3>Priority Assistance</h3>
+                <p>Rapid dispatch for urgent leaks, lockouts, outages, or time-sensitive problems when you can’t afford to wait.</p>
+                <div class="service-meta">
+                    <span class="service-price">Fast response</span>
+                    <a class="service-link" href="{% url 'orderapp:place_order' %}?service=Priority+Assistance">
+                        Book now <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section section-tinted" id="how-it-works" aria-labelledby="process-heading">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-eyebrow">Simple Process</p>
+            <h2 id="process-heading">From Request to Done in Three Steps</h2>
+            <p class="section-lead">
+                No endless phone tag or surprise fees. Book confidently in less than two minutes.
+            </p>
+        </div>
+
+        <ol class="steps-grid">
+            <li class="step-card reveal">
+                <span class="step-number" aria-hidden="true">01</span>
+                <h3>Choose Your Service</h3>
+                <p>Pick what you need, describe the task briefly, and receive a clear estimate before confirming.</p>
+            </li>
+            <li class="step-card reveal">
+                <span class="step-number" aria-hidden="true">02</span>
+                <h3>Pick a Convenient Time</h3>
+                <p>Select a morning, afternoon, or same-day window. We match you with a vetted local specialist.</p>
+            </li>
+            <li class="step-card reveal">
+                <span class="step-number" aria-hidden="true">03</span>
+                <h3>Sit Back &amp; Review</h3>
+                <p>Track arrival updates, inspect the completed work, and rate your experience once you’re happy.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="section" id="why-us" aria-labelledby="why-heading">
+    <div class="container split-layout">
+        <div class="split-copy reveal">
+            <p class="section-eyebrow">Why Service Hub</p>
+            <h2 id="why-heading">Built Around Calm, Dependable Care</h2>
+            <p class="section-lead">
+                Every booking is backed by transparent standards so you always know who is arriving, what it costs, and when the job will wrap up.
+            </p>
+
+            <ul class="benefit-list">
+                <li>
+                    <span class="benefit-check" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                            <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42L8.5 12.086l6.79-6.796a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Background-checked professionals</strong>
+                        <p>Every specialist passes identity checks, skill verification, and ongoing quality reviews.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="benefit-check" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                            <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42L8.5 12.086l6.79-6.796a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Upfront, honest estimates</strong>
+                        <p>See the scope and expected cost before any work begins—no hidden surcharges.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="benefit-check" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                            <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.42L8.5 12.086l6.79-6.796a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>On-time arrival promise</strong>
+                        <p>Get real-time updates and friendly human support whenever your plans shift.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="split-visual reveal" aria-hidden="true">
+            <div class="preview-backdrop">
+                <div class="booking-preview-card">
+                    <div class="preview-top">
+                        <span class="preview-badge">Confirmed Booking</span>
+                        <span class="preview-time">Today &middot; 2:00 PM</span>
+                    </div>
+                    <p class="preview-title">Home Wi-Fi &amp; Device Tune-Up</p>
+                    <p class="preview-subtitle">Estimated duration: 60 minutes</p>
+
+                    <div class="preview-divider"></div>
+
+                    <div class="preview-pro">
+                        <div class="pro-avatar">AR</div>
+                        <div>
+                            <p class="pro-name">Aarav Rao</p>
+                            <p class="pro-role">Verified Tech Specialist &middot; 4.9 &#9733;</p>
+                        </div>
+                    </div>
+
+                    <div class="preview-progress">
+                        <div class="progress-step is-done">Requested</div>
+                        <div class="progress-step is-done">Matched</div>
+                        <div class="progress-step is-active">On the way</div>
+                    </div>
+                </div>
+
+                <div class="floating-metric">
+                    <span class="floating-value">98%</span>
+                    <span class="floating-label">On-time completion</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section section-tinted" id="testimonials" aria-labelledby="reviews-heading">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-eyebrow">Customer Stories</p>
+            <h2 id="reviews-heading">Trusted by Homes &amp; Small Teams</h2>
+        </div>
+
+        <div class="testimonials-grid">
+            <figure class="testimonial-card reveal">
+                <div class="stars" role="img" aria-label="5 out of 5 stars">
+                    <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <blockquote>
+                    “Booking a technician took less than a minute. He arrived right on time, explained the fix clearly, and left everything spotless.”
+                </blockquote>
+                <figcaption class="reviewer">
+                    <span class="reviewer-avatar avatar-1" aria-hidden="true">PN</span>
+                    <div>
+                        <strong>Priya Nair</strong>
+                        <span>Homeowner</span>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="testimonial-card reveal">
+                <div class="stars" role="img" aria-label="5 out of 5 stars">
+                    <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <blockquote>
+                    “Our office Wi-Fi had been unreliable for months. Service Hub diagnosed and upgraded the whole setup in a single afternoon.”
+                </blockquote>
+                <figcaption class="reviewer">
+                    <span class="reviewer-avatar avatar-2" aria-hidden="true">DM</span>
+                    <div>
+                        <strong>Daniel Miller</strong>
+                        <span>Studio Founder</span>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="testimonial-card reveal">
+                <div class="stars" role="img" aria-label="5 out of 5 stars">
+                    <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <blockquote>
+                    “Transparent pricing is what keeps me coming back. I know the exact quote up front and support responds within minutes.”
+                </blockquote>
+                <figcaption class="reviewer">
+                    <span class="reviewer-avatar avatar-3" aria-hidden="true">SK</span>
+                    <div>
+                        <strong>Sara Kapoor</strong>
+                        <span>Operations Manager</span>
+                    </div>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Accordion Section -->
+<section class="section" id="faq" aria-labelledby="faq-heading">
+    <div class="container faq-layout">
+        <div class="faq-intro">
+            <p class="section-eyebrow">Quick Answers</p>
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <p class="section-lead">
+                Everything you need to know about booking, pricing, and how our specialists work.
+            </p>
+            <button
+                class="btn btn-outline btn-sm faq-toggle-all"
+                type="button"
+                commandfor="faq-accordion"
+                command="--toggle-all"
+                aria-expanded="false"
+            >
+                <span class="expand">Expand all</span>
+                <span class="collapse">Collapse all</span>
+            </button>
+        </div>
+
+        <div class="accordion" id="faq-accordion">
+            <details>
+                <summary>How quickly can I book a service?</summary>
+                <div class="accordion-body">
+                    <p>Many services offer same-day or next-day time windows. For urgent needs like leaks or outages, select Priority Assistance and we’ll connect you with the earliest available specialist.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Are your professionals verified and insured?</summary>
+                <div class="accordion-body">
+                    <p>Yes. Every specialist completes identity verification, credential checks, and customer-quality onboarding before accepting bookings on Service Hub.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>How does pricing work—are there hidden fees?</summary>
+                <div class="accordion-body">
+                    <p>We share a transparent estimate based on your task details before you confirm. If the scope changes on site, your specialist will always get your approval first.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Can I reschedule or cancel a booking?</summary>
+                <div class="accordion-body">
+                    <p>Absolutely. You can reschedule or cancel without a penalty anytime up to 4 hours before your scheduled arrival window.</p>
+                </div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- Contact / Quick Request Section -->
+<section class="section section-cta" id="contact" aria-labelledby="contact-heading">
+    <div class="container contact-layout">
+        <div class="contact-copy">
+            <p class="section-eyebrow section-eyebrow--light">Get Started Today</p>
+            <h2 id="contact-heading">Ready to Check Something Off Your List?</h2>
+            <p class="contact-lead">
+                Tell us what you need help with and our team will reply promptly with availability and an upfront estimate.
+            </p>
+
+            <ul class="contact-details">
+                <li>
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="M2 7l10 6 10-6"/>
+                        </svg>
+                    </span>
+                    <a href="mailto:hello@servicehub.example">hello@servicehub.example</a>
+                </li>
+                <li>
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0122 16.9z"/>
+                        </svg>
+                    </span>
+                    <a href="tel:+18005550199">+91 71528 90000</a>
+                </li>
+                <li>
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 2"/>
+                        </svg>
+                    </span>
+                    <span>Daily support, 7:00 AM – 9:00 PM</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="contact-card">
+            <h3>Send an Enquiry</h3>
+            <p class="contact-card-note">Your message goes straight to our admin team for a prompt response.</p>
+
+            <form method="post" action="{% url 'contactapp:contact' %}">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="contact-name">Full name</label>
+                        <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Jordan Patel" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="contact-email">Email address</label>
+                        <input id="contact-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="contact-phone">Contact number</label>
+                        <input id="contact-phone" name="contact_number" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="contact-subject">Subject</label>
+                        <input id="contact-subject" name="subject" type="text" placeholder="Service enquiry" required>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="contact-message">How can we help?</label>
+                    <textarea id="contact-message" name="message" rows="3" placeholder="Share a brief description and preferred time…" required></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-block" type="submit">Submit Enquiry</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

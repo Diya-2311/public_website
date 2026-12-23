@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Service Hub connects you with verified professionals for home maintenance, tech support, cleaning, errands, and everyday services.">
+    <meta name="theme-color" content="#0e4d47">
+
+    <title>{% block title %}Service Hub{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="sticky-header-wrap">
+        <header class="site-header" id="site-header">
+            <div class="header-inner container">
+                <a class="site-logo" href="{% url 'home' %}" aria-label="Service Hub home">
+                    <span class="logo-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                            <rect width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.14"/>
+                            <path d="M16 6L6 16l4 4 6-6 6 6 4-4L16 6z" fill="currentColor"/>
+                            <path d="M16 15.5l-4.5 4.5L16 24.5 20.5 20 16 15.5z" fill="currentColor" fill-opacity="0.72"/>
+                        </svg>
+                    </span>
+                    <span class="logo-text">Service Hub</span>
+                </a>
+
+                <nav class="site-nav" aria-label="Primary">
+                    <button
+                        class="menu-button"
+                        type="button"
+                        popovertarget="site-menu"
+                        popovertargetaction="toggle"
+                        aria-controls="site-menu"
+                    >
+                        <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <line x1="4" y1="7" x2="20" y2="7"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="17" x2="20" y2="17"/>
+                        </svg>
+                        <span>Menu</span>
+                    </button>
+
+                    <ul id="site-menu" class="site-menu" popover="auto">
+                        <li>
+                            <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
+                        </li>
+                        <li><a href="{% url 'home' %}#services">Services</a></li>
+                        <li>
+                            <a href="{% url 'orderapp:track_order' %}" {% if request.resolver_match.url_name == 'track_order' %}aria-current="page"{% endif %}>Track Order</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'contactapp:contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+                        </li>
+                        {% if current_customer %}
+                            <li>
+                                <a href="{% url 'orderapp:order_list' %}" {% if request.resolver_match.url_name == 'order_list' or request.resolver_match.url_name == 'order_detail' or request.resolver_match.url_name == 'place_order' %}aria-current="page"{% endif %}>My Orders</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'paymentapp:payment_list' %}" {% if request.resolver_match.url_name == 'payment_list' or request.resolver_match.url_name == 'payment_detail' %}aria-current="page"{% endif %}>Payments</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'customerapp:profile' %}" {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'info' %}aria-current="page"{% endif %}>Profile</a>
+                            </li>
+                            <li class="nav-cta-item">
+                                <form method="post" action="{% url 'customerapp:logout' %}" class="nav-logout-form">
+                                    {% csrf_token %}
+                                    <button class="btn btn-outline btn-sm" type="submit">Log Out</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li>
+                                <a href="{% url 'customerapp:login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>Log In</a>
+                            </li>
+                            <li class="nav-cta-item">
+                                <a class="btn btn-primary btn-sm" href="{% url 'customerapp:register' %}">Register</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    {% if messages %}
+        <div class="container messages-stack" role="region" aria-label="Notifications">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }}" role="status">
+                    <span aria-hidden="true">
+                        {% if 'error' in message.tags %}&#9888;{% elif 'warning' in message.tags %}&#9888;{% elif 'success' in message.tags %}&#10003;{% else %}&#9432;{% endif %}
+                    </span>
+                    <div>{{ message }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main id="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="site-logo site-logo--light" href="{% url 'home' %}">
+                    <span class="logo-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                            <rect width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.18"/>
+                            <path d="M16 6L6 16l4 4 6-6 6 6 4-4L16 6z" fill="currentColor"/>
+                            <path d="M16 15.5l-4.5 4.5L16 24.5 20.5 20 16 15.5z" fill="currentColor" fill-opacity="0.72"/>
+                        </svg>
+                    </span>
+                    <span class="logo-text">Service Hub</span>
+                </a>
+                <p class="footer-tagline">
+                    Your trusted partner for dependable home, tech, and everyday services — booked in minutes with transparent pricing.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'home' %}#services">Services</a></li>
+                    <li><a href="{% url 'home' %}#how-it-works">How It Works</a></li>
+                    <li><a href="{% url 'home' %}#testimonials">Reviews</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}#services">Home Maintenance</a></li>
+                    <li><a href="{% url 'home' %}#services">Tech Support</a></li>
+                    <li><a href="{% url 'home' %}#services">Cleaning &amp; Care</a></li>
+                    <li><a href="{% url 'home' %}#services">Emergency Help</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul class="footer-contact">
+                    <li><a href="mailto:{{ site_settings.support_email|default:'hello@servicehub.example' }}">{{ site_settings.support_email|default:'hello@servicehub.example' }}</a></li>
+                    <li><a href="tel:{{ site_settings.support_phone|default:'+918005550199' }}">{{ site_settings.support_phone|default:'+91 800 555 0199' }}</a></li>
+                    <li>{{ site_settings.support_hours|default:'Mon–Sun, 7:00 AM – 9:00 PM' }}</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 {{ site_settings.site_name|default:'Service Hub' }}. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="{% url 'contactapp:contact' %}">Contact</a>
+                <a href="{% url 'adminpanel:overview' %}">Admin Panel</a>
+                <a href="{% url 'home' %}#faq">FAQ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

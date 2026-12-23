@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Track Order | Service Hub{% endblock %}
+
+{% block content %}
+<section class="page-section" aria-labelledby="track-heading">
+    <div class="container narrow-container">
+        <div class="section-header section-header--compact">
+            <p class="section-eyebrow">Live Updates</p>
+            <h1 id="track-heading">Track Your Order Status</h1>
+            <p class="section-lead">
+                Enter your Service Hub order number (for example, <code>SH-2026-A1B2C3</code>) to see its current progress.
+            </p>
+        </div>
+
+        <div class="panel-card">
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="{{ form.order_number.id_for_label }}">{{ form.order_number.label }}</label>
+                        {{ form.order_number }}
+                        {% if form.order_number.errors %}
+                            <p class="field-error" role="alert">{{ form.order_number.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    {% if not is_logged_in %}
+                        <div class="form-field">
+                            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <p class="field-error" role="alert">{{ form.email.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <button class="btn btn-primary" type="submit">Track Order</button>
+            </form>
+
+            {% if error_message %}
+                <div class="alert alert-error alert-spaced" role="alert">
+                    <span aria-hidden="true">&#9888;</span>
+                    <div>{{ error_message }}</div>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if tracked_order %}
+            <div class="panel-card tracked-result-card">
+                <div class="panel-header">
+                    <div>
+                        <p class="section-eyebrow">Order Found</p>
+                        <h2>{{ tracked_order.order_number }}</h2>
+                        <p class="page-subtitle">{{ tracked_order.service_name }} &middot; {{ tracked_order.preferred_date|date:"M d, Y" }}</p>
+                    </div>
+                    <span class="status-badge status-badge--lg status-badge--{{ tracked_order.status_slug }}">{{ tracked_order.status }}</span>
+                </div>
+
+                {% if tracked_order.status == 'Cancelled' %}
+                    <div class="alert alert-error" role="status">
+                        <span aria-hidden="true">&#10005;</span>
+                        <div>This order has been cancelled.</div>
+                    </div>
+                {% else %}
+                    <ol class="status-stepper">
+                        {% for step in tracked_order.progress_steps %}
+                            <li class="stepper-step is-{{ step.state }}" {% if step.state == 'active' %}aria-current="step"{% endif %}>
+                                <span class="stepper-dot" aria-hidden="true">
+                                    {% if step.state == 'done' %}&#10003;{% else %}{{ step.number }}{% endif %}
+                                </span>
+                                <span class="stepper-label">{{ step.label }}</span>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% endif %}
+
+                {% if is_logged_in %}
+                    <div class="panel-actions">
+                        <a class="btn btn-outline btn-sm" href="{% url 'orderapp:order_detail' tracked_order.order_number %}">Open Full Details</a>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {% if is_logged_in and recent_orders %}
+            <div class="panel-card tracked-recent-card">
+                <h2>Quick Select from Your Recent Orders</h2>
+                <ul class="compact-order-list">
+                    {% for order in recent_orders %}
+                        <li class="compact-order-item">
+                            <div>
+                                <a class="order-code-link" href="{% url 'orderapp:track_order' %}?order_number={{ order.order_number }}">
+                                    {{ order.order_number }}
+                                </a>
+                                <p class="compact-order-service">{{ order.service_name }} &middot; {{ order.preferred_date|date:"M d, Y" }}</p>
+                            </div>
+                            <span class="status-badge status-badge--{{ order.status_slug }}">{{ order.status }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

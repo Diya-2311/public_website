@@ -1,0 +1,82 @@
+{% extends 'adminpanelhtml/base_admin.html' %}
+
+{% block title %}Payments | Service Hub Admin{% endblock %}
+{% block header_title %}Payments{% endblock %}
+
+{% block content %}
+<div class="page-header-row">
+    <div>
+        <h1 class="admin-page-h1">Payment Records</h1>
+        <p class="page-subtitle">Manage payment amounts, statuses, and transaction details. (Gateway integration pending.)</p>
+    </div>
+</div>
+
+<div class="stat-cards-grid">
+    <div class="stat-card">
+        <span class="stat-label">Paid Total</span>
+        <strong class="stat-value">&#8377;{{ paid_total|floatformat:2 }}</strong>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Pending Total</span>
+        <strong class="stat-value stat-value--accent">&#8377;{{ pending_total|floatformat:2 }}</strong>
+    </div>
+</div>
+
+<nav class="filter-bar filter-bar--left" aria-label="Filter payments by status">
+    <a class="filter-btn {% if status_filter == 'all' %}is-active{% endif %}" href="{% url 'adminpanel:payment_list' %}">All</a>
+    {% for value, label in status_choices %}
+        <a class="filter-btn {% if status_filter == value %}is-active{% endif %}" href="{% url 'adminpanel:payment_list' %}?status={{ value|urlencode }}">{{ label }}</a>
+    {% endfor %}
+</nav>
+
+{% if payments %}
+    <div class="table-wrapper" tabindex="0" role="region" aria-label="Payment records table">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th scope="col">Transaction ID</th>
+                    <th scope="col">Order #</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Status &amp; Method</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payments %}
+                    <tr>
+                        <th scope="row">{{ payment.transaction_id }}</th>
+                        <td>
+                            <a class="order-code-link" href="{% url 'adminpanel:order_detail' payment.order.order_number %}">{{ payment.order.order_number }}</a>
+                        </td>
+                        <td>{{ payment.customer.name }}</td>
+                        <td class="order-amount">&#8377;{{ payment.amount }}</td>
+                        <td>
+                            <form class="inline-payment-form" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="payment_id" value="{{ payment.pk }}">
+                                <label class="sr-only" for="method-{{ payment.pk }}">Method for {{ payment.transaction_id }}</label>
+                                <select id="method-{{ payment.pk }}" name="method">
+                                    {% for value, label in method_choices %}
+                                        <option value="{{ value }}" {% if payment.method == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <label class="sr-only" for="status-{{ payment.pk }}">Status for {{ payment.transaction_id }}</label>
+                                <select id="status-{{ payment.pk }}" name="status">
+                                    {% for value, label in status_choices %}
+                                        <option value="{{ value }}" {% if payment.status == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn btn-primary btn-sm" type="submit">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="panel-card empty-state">
+        <p>No payment records found.</p>
+    </div>
+{% endif %}
+{% endblock %}

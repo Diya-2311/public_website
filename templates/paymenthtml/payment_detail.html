@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment {{ payment.transaction_id }} | Service Hub{% endblock %}
+
+{% block content %}
+<section class="page-section" aria-labelledby="payment-detail-heading">
+    <div class="container narrow-container">
+        <a class="back-link" href="{% url 'paymentapp:payment_list' %}">&larr; Back to My Payments</a>
+
+        <div class="panel-card">
+            <div class="panel-header">
+                <div>
+                    <p class="section-eyebrow">Transaction Receipt</p>
+                    <h1 id="payment-detail-heading" class="auth-title">{{ payment.transaction_id }}</h1>
+                    <p class="page-subtitle">Recorded on {{ payment.created_at|date:"M d, Y \a\t g:i A" }}</p>
+                </div>
+                <span class="status-badge status-badge--lg status-badge--{{ payment.status_slug }}">{{ payment.status }}</span>
+            </div>
+
+            <div class="alert alert-info" role="note">
+                <span aria-hidden="true">&#9432;</span>
+                <div>Payment gateway integration is not enabled yet. This page tracks payment amount, status, and transaction details for your order.</div>
+            </div>
+
+            <dl class="info-list">
+                <div>
+                    <dt>Order Number</dt>
+                    <dd>
+                        <a class="order-code-link" href="{% url 'orderapp:order_detail' payment.order.order_number %}">
+                            {{ payment.order.order_number }}
+                        </a> &mdash; {{ payment.order.service_name }}
+                    </dd>
+                </div>
+                <div>
+                    <dt>Amount</dt>
+                    <dd class="order-amount">&#8377;{{ payment.amount }}</dd>
+                </div>
+                <div>
+                    <dt>Payment Method</dt>
+                    <dd>{{ payment.method }}</dd>
+                </div>
+                <div>
+                    <dt>Gateway Reference</dt>
+                    <dd>{{ payment.gateway_reference|default:"Not assigned yet" }}</dd>
+                </div>
+                <div>
+                    <dt>Paid At</dt>
+                    <dd>{% if payment.paid_at %}{{ payment.paid_at|date:"M d, Y \a\t g:i A" }}{% else %}Pending payment{% endif %}</dd>
+                </div>
+                {% if payment.notes %}
+                    <div>
+                        <dt>Notes</dt>
+                        <dd>{{ payment.notes }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+
+            <div class="panel-actions">
+                <a class="btn btn-outline btn-sm" href="{% url 'orderapp:order_detail' payment.order.order_number %}">View Linked Order</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Service Hub{% endblock %}
+
+{% block content %}
+<section class="page-section" aria-labelledby="profile-heading">
+    <div class="container">
+        <div class="page-header-row">
+            <div class="profile-hero-id">
+                <span class="profile-avatar" aria-hidden="true">{{ customer.initials }}</span>
+                <div>
+                    <p class="section-eyebrow">Customer Dashboard</p>
+                    <h1 id="profile-heading">{{ customer.name }}</h1>
+                    <p class="page-subtitle">{{ customer.email }} &middot; Member since {{ customer.created_at|date:"M Y" }}</p>
+                </div>
+            </div>
+            <div class="page-header-actions">
+                <a class="btn btn-primary" href="{% url 'orderapp:place_order' %}">Place New Order</a>
+                <a class="btn btn-outline" href="{% url 'paymentapp:payment_list' %}">Payments</a>
+                <a class="btn btn-outline" href="{% url 'customerapp:info' %}">Edit Info</a>
+            </div>
+        </div>
+
+        <div class="stat-cards-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Orders</span>
+                <strong class="stat-value">{{ total_orders }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Active Orders</span>
+                <strong class="stat-value stat-value--accent">{{ active_orders }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Completed</span>
+                <strong class="stat-value">{{ completed_orders }}</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2>Customer Information</h2>
+                    <a class="text-link" href="{% url 'customerapp:info' %}">Update details &rarr;</a>
+                </div>
+                <dl class="info-list">
+                    <div>
+                        <dt>Full Name</dt>
+                        <dd>{{ customer.name }}</dd>
+                    </div>
+                    <div>
+                        <dt>Email Address</dt>
+                        <dd>{{ customer.email }}</dd>
+                    </div>
+                    <div>
+                        <dt>Contact Number</dt>
+                        <dd>{{ customer.contact_number }}</dd>
+                    </div>
+                    <div>
+                        <dt>Default Address</dt>
+                        <dd>{{ customer.address|default:"Not added yet" }}</dd>
+                    </div>
+                </dl>
+
+                <div class="panel-actions">
+                    <form method="post" action="{% url 'customerapp:logout' %}">
+                        {% csrf_token %}
+                        <button class="btn btn-outline btn-sm" type="submit">Log Out</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2>Recent Orders</h2>
+                    <a class="text-link" href="{% url 'orderapp:order_list' %}">View all &rarr;</a>
+                </div>
+
+                {% if recent_orders %}
+                    <ul class="compact-order-list">
+                        {% for order in recent_orders %}
+                            <li class="compact-order-item">
+                                <div>
+                                    <a class="order-code-link" href="{% url 'orderapp:order_detail' order.order_number %}">
+                                        {{ order.order_number }}
+                                    </a>
+                                    <p class="compact-order-service">{{ order.service_name }}</p>
+                                    <p class="compact-order-date">{{ order.preferred_date|date:"M d, Y" }}</p>
+                                </div>
+                                <div class="compact-order-right">
+                                    <span class="status-badge status-badge--{{ order.status_slug }}">{{ order.status }}</span>
+                                    <span class="order-amount">&#8377;{{ order.estimated_price }}</span>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="empty-state">
+                        <p>You haven’t placed any orders yet.</p>
+                        <a class="btn btn-primary btn-sm" href="{% url 'orderapp:place_order' %}">Book Your First Service</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

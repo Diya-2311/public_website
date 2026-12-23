@@ -1,0 +1,57 @@
+{% extends 'adminpanelhtml/base_admin.html' %}
+
+{% block title %}{{ customer_obj.name }} | Service Hub Admin{% endblock %}
+{% block header_title %}Customer Details{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'adminpanel:customer_list' %}">&larr; Back to Customers</a>
+
+<div class="dashboard-grid">
+    <div class="panel-card">
+        <div class="profile-hero-id admin-customer-head">
+            <span class="profile-avatar" aria-hidden="true">{{ customer_obj.initials }}</span>
+            <div>
+                <h1 class="auth-title">{{ customer_obj.name }}</h1>
+                <p class="page-subtitle">Joined {{ customer_obj.created_at|date:"M d, Y" }}</p>
+            </div>
+        </div>
+        <dl class="info-list">
+            <div>
+                <dt>Email</dt>
+                <dd>{{ customer_obj.email }}</dd>
+            </div>
+            <div>
+                <dt>Contact Number</dt>
+                <dd>{{ customer_obj.contact_number }}</dd>
+            </div>
+            <div>
+                <dt>Default Address</dt>
+                <dd>{{ customer_obj.address|default:"Not provided" }}</dd>
+            </div>
+        </dl>
+    </div>
+
+    <div class="panel-card">
+        <h2>Customer Orders ({{ orders|length }})</h2>
+        {% if orders %}
+            <ul class="compact-order-list admin-list-spaced">
+                {% for order in orders %}
+                    <li class="compact-order-item">
+                        <div>
+                            <a class="order-code-link" href="{% url 'adminpanel:order_detail' order.order_number %}">{{ order.order_number }}</a>
+                            <p class="compact-order-service">{{ order.service_name }}</p>
+                            <p class="compact-order-date">{{ order.preferred_date|date:"M d, Y" }}</p>
+                        </div>
+                        <div class="compact-order-right">
+                            <span class="status-badge status-badge--{{ order.status_slug }}">{{ order.status }}</span>
+                            <span class="order-amount">&#8377;{{ order.estimated_price }}</span>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="page-subtitle">This customer has not placed any orders yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'adminpanelhtml/base_admin.html' %}
+
+{% block title %}Website Info | Service Hub Admin{% endblock %}
+{% block header_title %}Website Information{% endblock %}
+
+{% block content %}
+<div class="narrow-container">
+    <div class="panel-card">
+        <h1 class="auth-title">Website Information</h1>
+        <p class="auth-card-subtitle">Manage your brand name, tagline, support contact details, and hours shown across the website.</p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="form-field">
+                <label for="{{ form.site_name.id_for_label }}">{{ form.site_name.label }}</label>
+                {{ form.site_name }}
+                {% if form.site_name.errors %}<p class="field-error">{{ form.site_name.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div class="form-field">
+                <label for="{{ form.tagline.id_for_label }}">{{ form.tagline.label }}</label>
+                {{ form.tagline }}
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="{{ form.support_email.id_for_label }}">{{ form.support_email.label }}</label>
+                    {{ form.support_email }}
+                    {% if form.support_email.errors %}<p class="field-error">{{ form.support_email.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="form-field">
+                    <label for="{{ form.support_phone.id_for_label }}">{{ form.support_phone.label }}</label>
+                    {{ form.support_phone }}
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="{{ form.support_hours.id_for_label }}">{{ form.support_hours.label }}</label>
+                {{ form.support_hours }}
+            </div>
+
+            <div class="form-field">
+                <label for="{{ form.office_address.id_for_label }}">{{ form.office_address.label }}</label>
+                {{ form.office_address }}
+            </div>
+
+            <button class="btn btn-primary" type="submit">Save Website Info</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

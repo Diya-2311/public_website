@@ -1,0 +1,68 @@
+{% extends 'adminpanelhtml/base_admin.html' %}
+
+{% block title %}{% if is_edit %}Edit Service{% else %}Add Service{% endif %} | Service Hub Admin{% endblock %}
+{% block header_title %}{% if is_edit %}Edit Service{% else %}Add Service{% endif %}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'adminpanel:service_list' %}">&larr; Back to Services</a>
+
+<div class="narrow-container">
+    <div class="panel-card">
+        <h1 class="auth-title">{% if is_edit %}Edit {{ service.name }}{% else %}Add New Service{% endif %}</h1>
+        <p class="auth-card-subtitle">Configure pricing, category, and description.</p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<p class="field-error">{{ form.name.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="form-field">
+                    <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}<p class="field-error">{{ form.category.errors.0 }}</p>{% endif %}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="{{ form.price.id_for_label }}">{{ form.price.label }}</label>
+                    {{ form.price }}
+                    {% if form.price.errors %}<p class="field-error">{{ form.price.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="form-field">
+                    <label for="{{ form.highlight_tag.id_for_label }}">{{ form.highlight_tag.label }}</label>
+                    {{ form.highlight_tag }}
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                {{ form.description }}
+                {% if form.description.errors %}<p class="field-error">{{ form.description.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="{{ form.display_order.id_for_label }}">{{ form.display_order.label }}</label>
+                    {{ form.display_order }}
+                </div>
+                <div class="form-field checkbox-field">
+                    <label class="checkbox-label" for="{{ form.is_active.id_for_label }}">
+                        {{ form.is_active }}
+                        <span>{{ form.is_active.label }}</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions-row">
+                <button class="btn btn-primary" type="submit">{% if is_edit %}Save Changes{% else %}Create Service{% endif %}</button>
+                <a class="btn btn-outline" href="{% url 'adminpanel:service_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

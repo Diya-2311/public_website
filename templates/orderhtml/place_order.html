@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Place an Order | Service Hub{% endblock %}
+
+{% block content %}
+<section class="page-section" aria-labelledby="place-order-heading">
+    <div class="container">
+        <a class="back-link" href="{% url 'orderapp:order_list' %}">&larr; Back to My Orders</a>
+
+        <div class="order-layout">
+            <div class="panel-card">
+                <p class="section-eyebrow">New Booking</p>
+                <h1 id="place-order-heading" class="auth-title">Place a Service Order</h1>
+                <p class="auth-card-subtitle">Choose your service, preferred slot, and address. We’ll match you with a verified specialist.</p>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-error" role="alert">
+                        <span aria-hidden="true">&#9888;</span>
+                        <div>{{ form.non_field_errors }}</div>
+                    </div>
+                {% endif %}
+
+                <form method="post" id="place-order-form" data-service-prices="{{ service_prices_json }}" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-field">
+                        <label for="{{ form.service_name.id_for_label }}">{{ form.service_name.label }}</label>
+                        {{ form.service_name }}
+                        {% if form.service_name.errors %}
+                            <p class="field-error" role="alert">{{ form.service_name.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="{{ form.preferred_date.id_for_label }}">{{ form.preferred_date.label }}</label>
+                            {{ form.preferred_date }}
+                            {% if form.preferred_date.errors %}
+                                <p class="field-error" role="alert">{{ form.preferred_date.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-field">
+                            <label for="{{ form.preferred_slot.id_for_label }}">{{ form.preferred_slot.label }}</label>
+                            {{ form.preferred_slot }}
+                            {% if form.preferred_slot.errors %}
+                                <p class="field-error" role="alert">{{ form.preferred_slot.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.contact_number.id_for_label }}">{{ form.contact_number.label }}</label>
+                        {{ form.contact_number }}
+                        {% if form.contact_number.errors %}
+                            <p class="field-error" role="alert">{{ form.contact_number.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.service_address.id_for_label }}">{{ form.service_address.label }}</label>
+                        {{ form.service_address }}
+                        {% if form.service_address.errors %}
+                            <p class="field-error" role="alert">{{ form.service_address.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                            <p class="field-error" role="alert">{{ form.description.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <button class="btn btn-primary btn-block" type="submit">Confirm &amp; Place Order</button>
+                </form>
+            </div>
+
+            <aside class="summary-card" aria-label="Order summary">
+                <h2>Order Summary</h2>
+                <p class="summary-note">Upfront estimate updates automatically as you select a service.</p>
+
+                <dl class="summary-list">
+                    <div>
+                        <dt>Customer</dt>
+                        <dd>{{ customer.name }}</dd>
+                    </div>
+                    <div>
+                        <dt>Selected Service</dt>
+                        <dd id="summary-service-name">Select a service</dd>
+                    </div>
+                    <div class="summary-total">
+                        <dt>Estimated Price</dt>
+                        <dd id="summary-service-price">&mdash;</dd>
+                    </div>
+                </dl>
+
+                <ul class="summary-promises">
+                    <li>&#10003; No hidden fees—approval required before extra work</li>
+                    <li>&#10003; Free cancellation while status is Pending or Confirmed</li>
+                    <li>&#10003; Instant tracking number upon confirmation</li>
+                </ul>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
