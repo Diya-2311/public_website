@@ -1,0 +1,33 @@
+WEEK 1 – Project Initialization and Folder Structure
+[Public Website]
+1. Create Django Project and Public Website Structure
+• Build: Create the Django project and the content app. Prepare folders for project settings, URL configuration, templates, static files, and uploaded media.
+• Input: Project name and the basic website requirements.
+• How it works: Configure Django to load templates, CSS, JavaScript, and media files. Create a simple base template for shared page sections.
+• Done when: The development server starts successfully and the initial home page opens in the browser.
+
+ [User Panel]
+2. Prepare Customer and Order Apps
+• Build: Create separate Django apps for customer accounts and assignment orders. Add folders for their HTML templates.
+• Input: Basic customer fields such as name, email, password, and contact number.
+• How it works: Keep account-related and order-related code in separate apps so each module can be developed and maintained easily.
+• Done when: Both apps are created, registered in Django settings, and included in the project URL configuration.
+
+[Web Admin]
+3. Prepare Admin, Payment, and Contact Apps
+• Build: Create Django apps for the admin dashboard, payments, and contact enquiries. Prepare the required template folders.
+• Input: List of information the administrator will manage, including customers, orders, payments, enquiries, services, and pricing.
+• How it works: Separate management features into dedicated apps rather than placing all functionality in one file.
+• Done when: All apps are registered and the project folder structure is organized.
+
+[Testing and GitHub]
+4. Test the Initial Project
+• Run the Django development server and check for startup or configuration errors.
+• Verify installed apps, URL configuration, template loading, and static/media settings.
+• Done when: The project starts without errors and the initial page is accessible.
+
+5. Push Week 1 Code to GitHub
+• Create a repository, add a suitable .gitignore file, and create requirements.txt.
+• Commit the initial project with a clear message and push it to the project repository.
+• Ensure secret keys, passwords, and local environment files are not committed.
+• Done when: The initial project structure is available in GitHub.
